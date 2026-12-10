@@ -1,0 +1,26 @@
+.transcript-status {
+  padding: 1rem 1.2rem;
+  border-radius: var(--radius-md);
+  margin-top: 1rem;
+}
+
+.transcript-status--loading {
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+}
+
+.transcript-status--error {
+  background: var(--color-error-bg);
+  border: 1px solid color-mix(in srgb, var(--color-error) 35%, transparent);
+}
+
+.transcript-status__title {
+  font-weight: 700;
+  color: var(--color-error);
+  margin-bottom: 0.25rem;
+}
+
+.transcript-status__message {
+  color: var(--color-text);
+  font-size: 0.9rem;
+}

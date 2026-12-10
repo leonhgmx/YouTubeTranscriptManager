@@ -1,0 +1,13 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+
+  <ItemGroup>
+    <PackageReference Include="Microsoft.Extensions.Options.ConfigurationExtensions" Version="10.0.0" />
+    <PackageReference Include="Microsoft.Extensions.Logging.Abstractions" Version="10.0.0" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\YouTubeTranscriptManager.Domain\YouTubeTranscriptManager.Domain.csproj" />
+    <ProjectReference Include="..\YouTubeTranscriptManager.Application\YouTubeTranscriptManager.Application.csproj" />
+  </ItemGroup>
+
+</Project>

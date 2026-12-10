@@ -1,0 +1,23 @@
+<main class="transcript-page">
+  <header class="transcript-page__header">
+    <h1>YouTube Transcript Manager</h1>
+    <p>Pega la URL de un video de YouTube y obtén su transcripción en texto, lista para copiar.</p>
+  </header>
+
+  <section class="transcript-page__card">
+    <app-transcript-form
+      [availableTracks]="store.availableTracks()"
+      [subtitlesStatus]="store.subtitlesStatus()"
+      [subtitlesError]="store.subtitlesError()"
+      [isSubmitting]="store.transcriptStatus() === 'loading'"
+      (videoUrlValidated)="onVideoUrlValidated($event)"
+      (formSubmitted)="onFormSubmitted($event)"
+    />
+
+    <app-transcript-status [status]="store.transcriptStatus()" [error]="store.transcriptError()" />
+  </section>
+
+  @if (store.transcriptStatus() === 'success' && store.transcriptResult()) {
+    <app-transcript-result [result]="store.transcriptResult()!" />
+  }
+</main>

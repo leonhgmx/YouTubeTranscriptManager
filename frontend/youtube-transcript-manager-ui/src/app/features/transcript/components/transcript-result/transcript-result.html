@@ -1,0 +1,37 @@
+<section class="transcript-result">
+  <header class="transcript-result__header">
+    <h2>{{ result().title ?? 'Transcripción' }}</h2>
+    <dl class="transcript-result__meta">
+      <div>
+        <dt>Video</dt>
+        <dd>{{ result().videoId }}</dd>
+      </div>
+      <div>
+        <dt>Idioma</dt>
+        <dd>{{ result().language }}</dd>
+      </div>
+      <div>
+        <dt>Tipo</dt>
+        <dd>{{ result().subtitleType === 'Manual' ? 'Manual' : 'Automático' }}</dd>
+      </div>
+      <div>
+        <dt>Palabras</dt>
+        <dd>{{ result().wordCount }}</dd>
+      </div>
+    </dl>
+  </header>
+
+  <div class="transcript-result__text" tabindex="0">{{ result().transcript }}</div>
+
+  <div class="transcript-result__actions">
+    <button type="button" (click)="copyTranscript()">Copiar transcripción</button>
+    @if (copyState() === 'copied') {
+      <span class="transcript-result__feedback transcript-result__feedback--success">¡Copiado!</span>
+    }
+    @if (copyState() === 'error') {
+      <span class="transcript-result__feedback transcript-result__feedback--error">
+        No se pudo copiar. Copia el texto manualmente.
+      </span>
+    }
+  </div>
+</section>

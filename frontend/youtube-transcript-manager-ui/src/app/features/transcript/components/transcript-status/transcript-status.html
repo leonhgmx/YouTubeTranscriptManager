@@ -1,0 +1,12 @@
+@if (status() === 'loading') {
+  <div class="transcript-status transcript-status--loading">
+    <app-loading-indicator label="Procesando transcripción…" />
+  </div>
+}
+
+@if (status() === 'error' && error()) {
+  <div class="transcript-status transcript-status--error" role="alert">
+    <p class="transcript-status__title">{{ errorTitle() }}</p>
+    <p class="transcript-status__message">{{ error()!.message }}</p>
+  </div>
+}

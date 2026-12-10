@@ -1,0 +1,13 @@
+<Project Sdk="Microsoft.NET.Sdk.Web">
+
+  <ItemGroup>
+    <PackageReference Include="Swashbuckle.AspNetCore" Version="7.2.0" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\YouTubeTranscriptManager.Application\YouTubeTranscriptManager.Application.csproj" />
+    <ProjectReference Include="..\YouTubeTranscriptManager.Infrastructure\YouTubeTranscriptManager.Infrastructure.csproj" />
+    <ProjectReference Include="..\YouTubeTranscriptManager.Contracts\YouTubeTranscriptManager.Contracts.csproj" />
+  </ItemGroup>
+
+</Project>

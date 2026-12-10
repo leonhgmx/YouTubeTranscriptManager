@@ -1,0 +1,69 @@
+<form class="transcript-form" [formGroup]="form" (ngSubmit)="onSubmit()">
+  <div class="transcript-form__field">
+    <label for="videoUrl">URL del video de YouTube</label>
+    <input
+      id="videoUrl"
+      type="text"
+      formControlName="videoUrl"
+      placeholder="https://www.youtube.com/watch?v=..."
+      autocomplete="off"
+      [class.has-error]="form.controls.videoUrl.invalid && form.controls.videoUrl.touched"
+    />
+    @if (form.controls.videoUrl.invalid && form.controls.videoUrl.touched) {
+      <p class="transcript-form__error">
+        @if (form.controls.videoUrl.hasError('required')) {
+          La URL es obligatoria.
+        } @else {
+          Esa URL no corresponde a un video de YouTube admitido.
+        }
+      </p>
+    }
+  </div>
+
+  <div class="transcript-form__field">
+    <label for="language">Idioma</label>
+
+    @if (!showLanguageSelect()) {
+      <p class="transcript-form__language-fixed">Español (es)</p>
+    }
+
+    @if (showLanguageSelect()) {
+      <select
+        id="language"
+        formControlName="language"
+        [class.has-error]="form.controls.language.invalid && form.controls.language.touched"
+      >
+        @if (otherLanguages().length === 0) {
+          <option value="" disabled selected>
+            {{ subtitlesStatus() === 'loading' ? 'Buscando idiomas disponibles…' : 'Ingresa una URL válida primero' }}
+          </option>
+        }
+        @for (language of otherLanguages(); track language) {
+          <option [value]="language">{{ language }}</option>
+        }
+      </select>
+    }
+
+    @if (defaultLanguage()) {
+      <label class="transcript-form__checkbox">
+        <input
+          type="checkbox"
+          [checked]="showOtherLanguages()"
+          (change)="onToggleOtherLanguages($any($event.target).checked)"
+        />
+        Ver opciones en otros idiomas
+      </label>
+    }
+
+    @if (subtitlesStatus() === 'loading') {
+      <app-loading-indicator label="Buscando subtítulos disponibles…" />
+    }
+    @if (subtitlesStatus() === 'error' && subtitlesError()) {
+      <p class="transcript-form__error">{{ subtitlesError()!.message }}</p>
+    }
+  </div>
+
+  <button type="submit" class="transcript-form__submit" [disabled]="form.invalid || isSubmitting()">
+    {{ isSubmitting() ? 'Obteniendo transcripción…' : 'Obtener transcripción' }}
+  </button>
+</form>
