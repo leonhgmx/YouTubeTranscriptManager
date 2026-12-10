@@ -1,0 +1,20 @@
+version: 1
+applications:
+  - appRoot: frontend/youtube-transcript-manager-ui
+    frontend:
+      phases:
+        preBuild:
+          commands:
+            - nvm install 22
+            - nvm use 22
+            - npm ci
+        build:
+          commands:
+            - npm run build
+      artifacts:
+        baseDirectory: dist/youtube-transcript-manager-ui/browser
+        files:
+          - '**/*'
+      cache:
+        paths:
+          - node_modules/**/*
