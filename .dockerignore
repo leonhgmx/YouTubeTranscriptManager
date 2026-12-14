@@ -1,0 +1,12 @@
+.git
+frontend/
+tests/
+docs/
+scripts/
+**/bin/
+**/obj/
+**/.vs/
+**/.angular/
+**/node_modules/
+*.md
+*.sln.docstates

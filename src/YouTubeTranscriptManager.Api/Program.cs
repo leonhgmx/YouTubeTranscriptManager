@@ -1,5 +1,6 @@
 using System.Threading.RateLimiting;
 using Microsoft.AspNetCore.Diagnostics;
+using Microsoft.AspNetCore.HttpOverrides;
 using Microsoft.AspNetCore.RateLimiting;
 using Microsoft.Extensions.Options;
 using YouTubeTranscriptManager.Api.Configuration;
@@ -50,6 +51,20 @@ if (app.Environment.IsDevelopment())
     app.UseSwagger();
     app.UseSwaggerUI();
 }
+
+// The container only receives traffic through Lightsail's own load balancer, which
+// terminates TLS and forwards plain HTTP: without this, UseHttpsRedirection below sees
+// every request as HTTP and redirects it right back to itself. KnownNetworks/KnownProxies
+// are cleared because that load balancer's address isn't known ahead of time and isn't
+// reachable directly from the internet otherwise.
+app.UseForwardedHeaders(new ForwardedHeadersOptions
+{
+    ForwardedHeaders = ForwardedHeaders.XForwardedFor | ForwardedHeaders.XForwardedProto,
+    KnownIPNetworks = { },
+    KnownProxies = { },
+});
+
+app.MapGet("/health", () => Results.Ok()).ExcludeFromDescription();
 
 // CORS must come first: when both the "http" and "https" launch profiles are active,
 // UseHttpsRedirection below issues a 307 to the https port for any plain-http request;
