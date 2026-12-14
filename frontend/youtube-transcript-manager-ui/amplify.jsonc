@@ -1,0 +1,12 @@
+{
+  "name": "youtubetranscriptmanager",
+  "env": {
+    "production": {},
+    "preview": {}
+  },
+  "deploy": {
+    "install": "npm ci",
+    "build": "npm run build",
+    "output_directory": "dist/youtube-transcript-manager-ui/browser"
+  }
+}
